@@ -29,11 +29,14 @@ RUN Invoke-WebRequest -Uri 'https://github.com/aseprite/skia/releases/download/m
 # 5. Clone Aseprite (fast shallow clone with parallel submodules)
 ARG ASEPRITE_TAG=v1.3.18.6
 WORKDIR C:\
+# hadolint shell=powershell
 RUN git clone --depth 1 --shallow-submodules --recurse-submodules --jobs 8 --single-branch --no-tags --branch $env:ASEPRITE_TAG https://github.com/aseprite/aseprite.git C:\aseprite
 
 # 6. Build Aseprite
 WORKDIR C:\aseprite\build
 SHELL ["cmd", "/S", "/C"]
+
+# hadolint shell=cmd
 RUN call "%ProgramFiles(x86)%\Microsoft Visual Studio\2022\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64 `
     && cmake -Wno-author -Wno-policy -DCMAKE_BUILD_TYPE=RelWithDebInfo -DUPDATE_VERSION_WITH_GIT=ON -DLAF_BACKEND=skia -DSKIA_DIR=C:\deps\skia -DSKIA_LIBRARY_DIR=C:\deps\skia\out\Release-x64 -DSKIA_LIBRARY=C:\deps\skia\out\Release-x64\skia.lib -G Ninja .. `
     && ninja aseprite

@@ -1,0 +1,79 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        name: Remove trailing whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+        name: Ensure files end with a newline
+      - id: mixed-line-ending
+        name: Ensure LF line endings
+        args: [--fix=lf]
+        exclude: \.(bat|cmd)$
+      - id: mixed-line-ending
+        name: Ensure CRLF line endings for batch files
+        args: [--fix=crlf]
+        files: \.(bat|cmd)$
+      - id: check-yaml
+        name: Validate YAML files
+      - id: check-xml
+        name: Validate XML files
+      - id: detect-private-key
+        name: Detect private keys
+      - id: check-executables-have-shebangs
+        name: Ensure executable files have shebangs
+      - id: check-shebang-scripts-are-executable
+        name: Ensure shebang scripts are executable
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: Scan changes for secrets
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.14.1-1
+    hooks:
+      - id: shfmt
+        name: Format shell scripts
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+        name: Lint shell scripts
+
+  - repo: local
+    hooks:
+      - id: blinter
+        name: Lint Windows batch files
+        entry: blinter
+        language: system
+        files: \.(bat|cmd)$
+
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.14.0
+    hooks:
+      - id: hadolint
+        name: Lint Dockerfiles
+
+  - repo: https://github.com/dotenv-linter/dotenv-linter
+    rev: v4.0.0
+    hooks:
+      - id: dotenv-linter
+        name: Lint .env files
+        args: [check]
+
+  - repo: https://github.com/google/yamlfmt
+    rev: v0.19.0
+    hooks:
+      - id: yamlfmt
+        name: Format YAML
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2-docker
+        name: Format Markdown
+        args: [--fix]

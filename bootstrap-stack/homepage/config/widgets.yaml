@@ -20,10 +20,10 @@
 
 - kubernetes:
     cluster:
-        show: true
-        cpu: true
-        memory: true
-        showLabel: true
-        label: "Cluster"
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+      label: "Cluster"
     nodes:
-        show: false
+      show: false
