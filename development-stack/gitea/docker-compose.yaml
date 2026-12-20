@@ -1,6 +1,6 @@
 services:
   gitea:
-    image: gitea/gitea:1.25
+    image: gitea/gitea:28.4.0
     container_name: gitea
     restart: unless-stopped
     depends_on:
@@ -19,8 +19,6 @@ services:
       - GITEA__server__DOMAIN=gitea.homelab
       - GITEA__server__ROOT_URL=https://gitea.homelab
       - GITEA__server__HTTP_PORT=3000
-      - GITEA__webhook__ALLOWED_HOST_LIST=*
-      - GITEA__security__INSTALL_LOCK=true
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
@@ -40,7 +38,7 @@ services:
       - homepage.description=Git Repository Manager
 
   gitea-postgres:
-    image: postgres:14
+    image: postgres:18
     container_name: gitea-postgres
     restart: unless-stopped
     networks:
@@ -50,7 +48,7 @@ services:
       - POSTGRES_USER=gitea
       - POSTGRES_PASSWORD=${GITEA_DB_PASSWORD}
     volumes:
-      - gitea_postgres_data:/var/lib/postgresql/data:rw
+      - gitea_postgres_data:/var/lib/postgresql:rw
 
 volumes:
   gitea_data:

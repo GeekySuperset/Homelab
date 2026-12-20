@@ -1,6 +1,6 @@
 services:
   sonarqube:
-    image: sonarqube:26.4.0.121862-community
+    image: sonarqube:26.11.0.134175-community
     container_name: sonarqube
     restart: unless-stopped
     depends_on:
@@ -31,7 +31,7 @@ services:
       - homepage.description=Code Quality Analysis
 
   sonarqube-postgres:
-    image: postgres:15
+    image: postgres:18
     container_name: sonarqube-postgres
     restart: unless-stopped
     environment:
@@ -41,7 +41,7 @@ services:
     networks:
       - sonarqube-db
     volumes:
-      - sonarqube_postgres_data:/var/lib/postgresql/data:rw
+      - sonarqube_postgres_data:/var/lib/postgresql:rw
 
 volumes:
   sonarqube_data:
