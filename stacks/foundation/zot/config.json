@@ -1,0 +1,145 @@
+{
+  "distSpecVersion": "1.1.1",
+  "storage": {
+    "rootDirectory": "/var/lib/registry",
+    "gc": true,
+    "gcDelay": "24h",
+    "gcInterval": "168h",
+    "retention": {
+      "dryRun": false,
+      "delay": "24h",
+      "policies": [
+        {
+          "repositories": ["mcr/**"],
+          "deleteReferrers": true,
+          "deleteUntagged": true,
+          "keepTags": [
+            {
+              "patterns": [".*"],
+              "mostRecentlyPushedCount": 3,
+              "mostRecentlyPulledCount": 3,
+              "pulledWithin": "8760h"
+            }
+          ]
+        },
+        {
+          "repositories": ["**"],
+          "deleteReferrers": true,
+          "deleteUntagged": true,
+          "keepTags": [
+            {
+              "patterns": [".*"],
+              "mostRecentlyPushedCount": 3,
+              "mostRecentlyPulledCount": 3,
+              "pulledWithin": "2160h"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "http": {
+    "address": "0.0.0.0",
+    "port": "5000",
+    "compat": ["docker2s2"]
+  },
+  "log": {
+    "level": "info"
+  },
+  "extensions": {
+    "search": {
+      "enable": true,
+      "cve": {
+        "updateInterval": "24h"
+      }
+    },
+    "ui": {
+      "enable": true
+    },
+    "trust": {
+      "enable": true,
+      "cosign": true,
+      "notation": true
+    },
+    "sync": {
+      "enable": true,
+      "registries": [
+        {
+          "urls": ["https://docker.io"],
+          "content": [
+            { "prefix": "**" }
+          ],
+          "onDemand": true,
+          "preserveDigest": true,
+          "manifestCheckInterval": "24h",
+          "tlsVerify": true
+        },
+        {
+          "urls": ["https://ghcr.io"],
+          "content": [
+            {
+              "prefix": "**",
+              "destination": "/ghcr"
+            }
+          ],
+          "onDemand": true,
+          "preserveDigest": true,
+          "manifestCheckInterval": "24h",
+          "tlsVerify": true
+        },
+        {
+          "urls": ["https://registry.k8s.io"],
+          "content": [
+            {
+              "prefix": "**",
+              "destination": "/k8s"
+            }
+          ],
+          "onDemand": true,
+          "preserveDigest": true,
+          "manifestCheckInterval": "24h",
+          "tlsVerify": true
+        },
+        {
+          "urls": ["https://quay.io"],
+          "content": [
+            {
+              "prefix": "**",
+              "destination": "/quay"
+            }
+          ],
+          "onDemand": true,
+          "preserveDigest": true,
+          "manifestCheckInterval": "24h",
+          "tlsVerify": true
+        },
+        {
+          "urls": ["https://registry.access.redhat.com"],
+          "content": [
+            {
+              "prefix": "**",
+              "destination": "/redhat"
+            }
+          ],
+          "onDemand": true,
+          "preserveDigest": true,
+          "manifestCheckInterval": "24h",
+          "tlsVerify": true
+        },
+        {
+          "urls": ["https://mcr.microsoft.com"],
+          "content": [
+            {
+              "prefix": "**",
+              "destination": "/mcr"
+            }
+          ],
+          "onDemand": true,
+          "preserveDigest": true,
+          "manifestCheckInterval": "24h",
+          "tlsVerify": true
+        }
+      ]
+    }
+  }
+}

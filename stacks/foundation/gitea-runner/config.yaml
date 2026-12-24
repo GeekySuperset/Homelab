@@ -1,0 +1,33 @@
+# runner configuration
+# Docs: https://docs.gitea.com/runner/configuration
+# Copy this file to /srv/homelab/gitea-runner/config.yaml on the host.
+
+runner:
+  file: .runner
+  capacity: 1
+  envs: {}
+  timeout: 3h
+  insecure: false
+  fetch_timeout: 5s
+  fetch_interval: 2s
+  # labels: [] # add entries like `ubuntu-latest:docker://node:20-bookworm` to customize job images
+
+cache:
+  enabled: true
+
+container:
+  network: ""
+  privileged: false
+  options: ""
+  workdir_parent:
+  # Workflow-level `volumes` are denied unless listed here (empty = none allowed).
+  valid_volumes: []
+  # Mounted into EVERY job/service/action container. Sources are paths on the
+  # Docker daemon's host. Provides the shared homelab trust bundle:
+  #   /certs/root_ca.crt          - raw step-ca root (NODE_EXTRA_CA_CERTS, keytool)
+  #   /certs/ca-certificates.crt  - full PEM bundle (SSL_CERT_FILE, system trust)
+  # /etc/ssl/certs is also covered so git/curl/Go/Python trust the CA with no
+  # per-workflow configuration; Node-based images still need NODE_EXTRA_CA_CERTS.
+  volumes:
+    - /var/lib/docker/volumes/homelab-core_trust_bundle/_data:/certs:ro
+    - /var/lib/docker/volumes/homelab-core_trust_bundle/_data:/etc/ssl/certs:ro

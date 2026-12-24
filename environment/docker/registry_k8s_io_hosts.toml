@@ -1,0 +1,5 @@
+server = "https://registry.k8s.io"
+
+[host."https://zot.homelab/v2/k8s"]
+  capabilities = ["pull", "resolve"]
+  override_path = true

@@ -1,0 +1,29 @@
+services:
+  gitea-runner:
+    image: gitea/runner:6.2.1
+    container_name: gitea-runner
+    restart: unless-stopped
+    environment:
+      GITEA_INSTANCE_URL: https://gitea.homelab
+      GITEA_RUNNER_REGISTRATION_TOKEN: ${GITEA_RUNNER_REGISTRATION_TOKEN}
+      GITEA_RUNNER_NAME: homelab-runner
+      CONFIG_FILE: /config.yaml
+      NODE_EXTRA_CA_CERTS: /certs/root_ca.crt
+      SSL_CERT_FILE: /certs/ca-certificates.crt
+    volumes:
+      - runner_data:/data:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - trust_bundle:/certs:ro
+      - /srv/homelab/gitea-runner/config.yaml:/config.yaml:ro
+    networks:
+      - proxy
+
+volumes:
+  runner_data:
+  trust_bundle:
+    external: true
+    name: homelab-core_trust_bundle
+
+networks:
+  proxy:
+    external: true

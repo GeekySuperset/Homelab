@@ -1,0 +1,61 @@
+services:
+  traefik:
+    image: traefik:v3.8.1
+    container_name: traefik
+    restart: unless-stopped
+    depends_on:
+      step-ca:
+        condition: service_healthy
+    networks:
+      proxy:
+        aliases:
+          # Core Infrastructure
+          - ca.homelab
+          - glances.homelab
+          - homepage.homelab
+          - pihole.homelab
+          - portainer.homelab
+          - traefik.homelab
+          # Foundation
+          - gitea.homelab
+          - zot.homelab
+          # Development
+          - argocd.homelab
+          - jenkins.homelab
+          - nexus.homelab
+          - sonarqube.homelab
+          # Personal
+          - calibre.homelab
+          - calibre-desktop.homelab
+          - shelfmark.homelab
+    ports:
+      - 80:80
+      - 443:443
+    environment:
+      - KUBECONFIG=/home/traefik/.kube/config
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${HOME}/.kube/config:/home/traefik/.kube/config:ro
+      - ./config/traefik.yaml:/etc/traefik/traefik.yml:ro
+      - ./config/dynamic.yaml:/etc/traefik/dynamic.yml:ro
+      - traefik:/home/traefik:rw
+      - step:/home/step:ro
+    labels:
+      # Traefik
+      - traefik.enable=true
+      - traefik.http.services.traefik.loadbalancer.server.port=8080
+      - traefik.http.routers.dashboard.rule=Host(`traefik.homelab`)
+      - traefik.http.routers.dashboard.service=api@internal
+      - traefik.http.routers.dashboard.entrypoints=websecure
+      # Homepage
+      - homepage.group=Infrastructure
+      - homepage.name=Traefik
+      - homepage.icon=traefik.png
+      - homepage.href=https://traefik.homelab
+      - homepage.description=Reverse Proxy & Load Balancer
+
+volumes:
+  traefik:
+  step:
+    external: true
+    name: homelab-core_step

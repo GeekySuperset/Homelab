@@ -1,0 +1,10 @@
+include:
+  - step-ca/docker-compose.yaml
+  - traefik/docker-compose.yaml
+  - pihole/docker-compose.yaml
+  - portainer/docker-compose.yaml
+
+networks:
+  proxy:
+    name: proxy
+    driver: bridge

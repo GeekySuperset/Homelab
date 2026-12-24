@@ -1,0 +1,6 @@
+include:
+  - glances/docker-compose.yaml
+
+networks:
+  proxy:
+    external: true

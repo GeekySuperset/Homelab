@@ -1,0 +1,10 @@
+- Quick Links:
+    - Documentation:
+        - icon: mdi-book
+          href: https://gethomepage.dev
+    - GitHub:
+        - icon: si-github
+          href: https://github.com/gethomepage/homepage
+    - Docker Hub:
+        - icon: si-docker
+          href: https://hub.docker.com

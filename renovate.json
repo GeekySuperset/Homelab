@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "America/New_York",
+  "prHourlyLimit": 5,
+  "minimumReleaseAge": "14 days",
+  "packageRules": [
+    {
+      "description": "Group all docker-compose image bumps into a single PR per run",
+      "matchManagers": ["docker-compose"],
+      "groupName": "docker images"
+    }
+  ]
+}

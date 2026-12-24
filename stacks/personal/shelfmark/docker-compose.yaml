@@ -1,0 +1,27 @@
+services:
+  shelfmark:
+    image: ghcr.io/calibrain/shelfmark:1.8.0
+    container_name: shelfmark
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+    volumes:
+      - /srv/homelab/calibre/shelfmark_config:/config:rw
+      - /srv/homelab/calibre/downloads:/books:rw
+    networks:
+      - proxy
+    restart: unless-stopped
+    labels:
+      # Traefik
+      - traefik.enable=true
+      - traefik.http.services.shelfmark.loadbalancer.server.port=8084
+      - traefik.http.routers.shelfmark.rule=Host(`shelfmark.homelab`)
+      - traefik.http.routers.shelfmark.service=shelfmark
+      - traefik.http.routers.shelfmark.entrypoints=websecure
+      # Homepage
+      - homepage.group=Media
+      - homepage.name=Shelfmark
+      - homepage.icon=shelfmark.png
+      - homepage.href=https://shelfmark.homelab
+      - homepage.description=E-book Download Manager

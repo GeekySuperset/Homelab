@@ -1,6 +1,0 @@
-include:
-  - calibre/docker-compose.yaml
-
-networks:
-  proxy:
-    external: true
