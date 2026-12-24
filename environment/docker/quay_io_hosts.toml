@@ -1,0 +1,5 @@
+server = "https://quay.io"
+
+[host."https://zot.homelab/v2/quay"]
+  capabilities = ["pull", "resolve"]
+  override_path = true

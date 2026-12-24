@@ -1,0 +1,7 @@
+include:
+  - calibre/docker-compose.yaml
+  - shelfmark/docker-compose.yaml
+
+networks:
+  proxy:
+    external: true

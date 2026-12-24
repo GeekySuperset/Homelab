@@ -1,0 +1,63 @@
+services:
+  jenkins-cert-init:
+    image: jenkins/jenkins:2.580.3-lts
+    user: root
+    networks:
+      - proxy
+    volumes:
+      - trust_bundle:/certs:ro
+      - jenkins-cacerts:/cacerts-volume:rw
+    command: >
+      bash -c '
+        cp -r "$${JAVA_HOME}/lib/security/." /cacerts-volume/ &&
+        "$${JAVA_HOME}/bin/keytool" -delete -noprompt \
+          -keystore /cacerts-volume/cacerts \
+          -storepass changeit \
+          -alias "homelab-root" 2>/dev/null || true &&
+        "$${JAVA_HOME}/bin/keytool" -importcert -noprompt \
+          -keystore /cacerts-volume/cacerts \
+          -storepass changeit \
+          -alias "homelab-root" \
+          -file /certs/root_ca.crt &&
+        echo "Custom CA certificates imported successfully"
+      '
+
+  jenkins:
+    image: jenkins/jenkins:2.580.3-lts
+    container_name: jenkins
+    restart: unless-stopped
+    depends_on:
+      jenkins-cert-init:
+        condition: service_completed_successfully
+    networks:
+      - proxy
+    group_add:
+      - "${DOCKER_GID}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /usr/bin/docker:/usr/bin/docker:ro
+      - jenkins_home:/var/jenkins_home:rw
+      - jenkins-cacerts:/cacerts:ro
+      - trust_bundle:/etc/ssl/certs:ro
+    environment:
+      JAVA_OPTS: "-Djavax.net.ssl.trustStore=/cacerts/cacerts -Djavax.net.ssl.trustStorePassword=changeit"
+    labels:
+      # Traefik
+      - traefik.enable=true
+      - traefik.http.services.jenkins.loadbalancer.server.port=8080
+      - traefik.http.routers.jenkins.rule=Host(`jenkins.homelab`)
+      - traefik.http.routers.jenkins.service=jenkins
+      - traefik.http.routers.jenkins.entrypoints=websecure
+      # Homepage
+      - homepage.group=Development
+      - homepage.name=Jenkins
+      - homepage.icon=jenkins.png
+      - homepage.href=https://jenkins.homelab
+      - homepage.description=CI/CD Pipeline Server
+
+volumes:
+  jenkins_home:
+  jenkins-cacerts:
+  trust_bundle:
+    external: true
+    name: homelab-core_trust_bundle

@@ -1,0 +1,26 @@
+services:
+  zot:
+    image: ghcr.io/project-zot/zot:v2.1.24
+    container_name: zot
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - /srv/homelab/zot/config.json:/etc/zot/config.json:ro
+      - zot_data:/var/lib/registry:rw
+    labels:
+      # Traefik
+      - traefik.enable=true
+      - traefik.http.services.zot.loadbalancer.server.port=5000
+      - traefik.http.routers.zot.rule=Host(`zot.homelab`)
+      - traefik.http.routers.zot.service=zot
+      - traefik.http.routers.zot.entrypoints=websecure
+      # Homepage
+      - homepage.group=Development
+      - homepage.name=Zot
+      - homepage.icon=docker.png
+      - homepage.href=https://zot.homelab
+      - homepage.description=Container Registry
+
+volumes:
+  zot_data:

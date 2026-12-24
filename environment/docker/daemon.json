@@ -1,0 +1,8 @@
+{
+    "registry-mirrors": [
+        "https://zot.homelab"
+    ],
+    "features": {
+        "containerd-snapshotter": true
+    }
+}

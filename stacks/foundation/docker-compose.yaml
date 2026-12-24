@@ -1,0 +1,8 @@
+include:
+  - zot/docker-compose.yaml
+  - gitea/docker-compose.yaml
+  - gitea-runner/docker-compose.yaml
+
+networks:
+  proxy:
+    external: true

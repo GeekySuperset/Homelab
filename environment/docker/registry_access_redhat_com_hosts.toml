@@ -1,0 +1,5 @@
+server = "https://registry.access.redhat.com"
+
+[host."https://zot.homelab/v2/redhat"]
+  capabilities = ["pull", "resolve"]
+  override_path = true

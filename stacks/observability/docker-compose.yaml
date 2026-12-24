@@ -1,0 +1,7 @@
+include:
+  - homepage/docker-compose.yaml
+  - glances/docker-compose.yaml
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,55 @@
+services:
+  step-ca:
+    image: smallstep/step-ca:0.30.2
+    container_name: step-ca
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      - DOCKER_STEPCA_INIT_NAME=Homelab CA
+      - DOCKER_STEPCA_INIT_DNS_NAMES=step-ca,localhost,ca.homelab
+      - DOCKER_STEPCA_INIT_ADDRESS=:9000
+      - DOCKER_STEPCA_INIT_ACME=true
+    volumes:
+      - step:/home/step:rw
+    healthcheck:
+      test: ["CMD", "step", "ca", "health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      # Traefik
+      - traefik.enable=true
+      - traefik.http.services.step-ca.loadbalancer.server.port=9000
+      - traefik.http.services.step-ca.loadbalancer.server.scheme=https
+      - traefik.http.services.step-ca.loadbalancer.serversTransport=stepca-transport@file
+      - traefik.http.routers.step-ca.rule=Host(`ca.homelab`)
+      - traefik.http.routers.step-ca.service=step-ca
+      - traefik.http.routers.step-ca.entrypoints=websecure
+      # Homepage
+      - homepage.group=Infrastructure
+      - homepage.name=Step CA
+      - homepage.icon=step-ca.png
+      - homepage.description=Certificate Authority
+
+  # One-shot builder that combines the step-ca root with the system CA bundle
+  # and exports the resulting PEM files for other stacks to mount.
+  cert-bundle-builder:
+    image: alpine:latest
+    restart: "no"
+    depends_on:
+      step-ca:
+        condition: service_healthy
+    networks:
+      - proxy
+    volumes:
+      - step:/home/step:ro
+      - trust_bundle:/certs:rw
+    command: >
+      sh -c " set -e; while [ ! -f /home/step/certs/root_ca.crt ]; do sleep 1; done; apk add --no-cache ca-certificates; cp /home/step/certs/root_ca.crt /usr/local/share/ca-certificates/step-root.crt; update-ca-certificates; cp /etc/ssl/certs/ca-certificates.crt /certs/ca-certificates.crt; cp /home/step/certs/root_ca.crt /certs/root_ca.crt; chmod -R a+rX /certs; echo 'Trust bundle built successfully'; "
+
+volumes:
+  step:
+  trust_bundle:
+    name: homelab-core_trust_bundle

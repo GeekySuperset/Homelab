@@ -1,0 +1,5 @@
+server = "https://ghcr.io"
+
+[host."https://zot.homelab/v2/ghcr"]
+  capabilities = ["pull", "resolve"]
+  override_path = true
