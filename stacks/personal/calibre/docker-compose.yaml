@@ -1,6 +1,6 @@
 services:
   calibre:
-    image: linuxserver/calibre:9.19.0
+    image: linuxserver/calibre:9.21.0
     container_name: calibre
     environment:
       - PUID=1000

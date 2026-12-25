@@ -1,6 +1,6 @@
 services:
   shelfmark:
-    image: ghcr.io/calibrain/shelfmark:1.8.0
+    image: ghcr.io/calibrain/shelfmark:v1.9.1
     container_name: shelfmark
     environment:
       - PUID=1000

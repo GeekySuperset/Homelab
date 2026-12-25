@@ -1,7 +1,7 @@
 services:
   portainer:
     container_name: portainer
-    image: portainer/portainer-ce:2.45.5
+    image: portainer/portainer-ce:2.45.6
     restart: unless-stopped
     depends_on:
       cert-bundle-builder:

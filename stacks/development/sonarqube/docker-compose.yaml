@@ -1,7 +1,7 @@
 services:
   # Init container: prepares truststore with custom CA certificates
   sonarqube-cert-init:
-    image: sonarqube:26.11.0.134175-community
+    image: sonarqube:26.12.0.136340-community
     user: root
     networks:
       - proxy
@@ -24,7 +24,7 @@ services:
       '
 
   sonarqube:
-    image: sonarqube:26.11.0.134175-community
+    image: sonarqube:26.12.0.136340-community
     container_name: sonarqube
     restart: unless-stopped
     depends_on:
