@@ -1,0 +1,20 @@
+# CoreDNS override for K3s to forward *.homelab to Pi-hole
+# Deploy to /var/lib/rancher/k3s/server/manifests/ on the cluster node, then:
+#   CoreDNS reloads its config automatically; no restart needed after changes.
+# Replace <PIHOLE_IP> with the Pi-hole address before deploying
+# (setup.sh does this when PIHOLE_IP is set).
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  homelab.server: |
+    homelab:53 {
+        errors
+        cache 30
+        forward . <PIHOLE_IP>
+        reload
+        loadbalance
+    }

@@ -1,0 +1,30 @@
+# Chart: argo-cd @ https://argoproj.github.io/argo-helm
+
+configs:
+  params:
+    # TLS is terminated by the external Docker Traefik
+    server.insecure: true
+    # Disable authentication requirements for ArgoCD
+    server.disable.auth: true
+
+global:
+  domain: argocd.homelab
+
+server:
+  service:
+    type: ClusterIP
+  ingress:
+    enabled: true
+    hostname: argocd.homelab
+    ingressClassName: ""
+    tls: false
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      # Homepage
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/name: Argo CD
+      gethomepage.dev/description: GitOps Continuous Delivery
+      gethomepage.dev/group: Development
+      gethomepage.dev/icon: argo-cd.png
+      gethomepage.dev/href: https://argocd.homelab
+      gethomepage.dev/pod-selector: "app.kubernetes.io/name=argocd-server"

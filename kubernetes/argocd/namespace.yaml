@@ -1,0 +1,6 @@
+# ArgoCD namespace
+# Portainer requires the namespace to be created before the application
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd

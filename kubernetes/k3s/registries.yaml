@@ -1,0 +1,34 @@
+# containerd registry configuration for K3s.
+# Deploy to /etc/rancher/k3s/registries.yaml on the cluster node, then:
+#   sudo systemctl restart k3s
+# Docs: https://docs.k3s.io/installation/private-registry
+#
+# Mirrors the same pull-through caches through Zot that Docker uses
+# (see environment/docker/*_hosts.toml and stacks/foundation/zot/config.json
+# for the upstream -> Zot path mapping).
+
+mirrors:
+  docker.io:
+    endpoint:
+      - "https://zot.homelab/v2"
+  ghcr.io:
+    endpoint:
+      - "https://zot.homelab/v2/ghcr"
+  quay.io:
+    endpoint:
+      - "https://zot.homelab/v2/quay"
+  registry.k8s.io:
+    endpoint:
+      - "https://zot.homelab/v2/k8s"
+  mcr.microsoft.com:
+    endpoint:
+      - "https://zot.homelab/v2/mcr"
+  registry.access.redhat.com:
+    endpoint:
+      - "https://zot.homelab/v2/redhat"
+
+# Trust the step-ca root CA for zot.homelab
+configs:
+  zot.homelab:
+    tls:
+      ca_file: /usr/local/share/ca-certificates/homelab-root.crt

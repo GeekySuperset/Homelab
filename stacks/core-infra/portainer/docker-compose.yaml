@@ -8,6 +8,8 @@ services:
         condition: service_completed_successfully
     networks:
       - proxy
+    ports:
+      - 8000:8000
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - portainer_data:/data:rw

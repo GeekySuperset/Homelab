@@ -1,0 +1,12 @@
+# K3s cluster configuration.
+# Deploy to /etc/rancher/k3s/config.yaml on the cluster node, then restart:
+#   sudo systemctl restart k3s
+# Docs: https://docs.k3s.io/installation/configuration
+
+# Disable the bundled Traefik ingress controller and ServiceLB.
+# Ingress, IngressRoute, and Gateway API resources are consumed by the
+# Docker-based Traefik instead (see stacks/core-infra/traefik).
+
+disable:
+  - traefik
+  - servicelb
